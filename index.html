@@ -1,0 +1,437 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Abarnath S - Portfolio website highlighting projects, skills, and experience as a Full Stack Web Developer.">
+    <title>Abarnath | Portfolio & Creative Developer</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- Header Navigation -->
+    <header class="navbar" id="navbar">
+        <div class="nav-container">
+            <a href="#home" class="logo">
+                <span class="logo-accent">&lt;</span>AbarnathDev<span class="logo-accent"> /&gt;</span>
+            </a>
+            
+            <nav class="nav-menu" id="nav-menu">
+                <a href="#home" class="nav-link active">Home</a>
+                <a href="#about" class="nav-link">About</a>
+                <a href="#skills" class="nav-link">Skills</a>
+                <a href="#projects" class="nav-link">Projects</a>
+                <a href="#resume" class="nav-link">Resume</a>
+                <a href="#contact" class="nav-link">Contact</a>
+            </nav>
+
+            <button class="menu-toggle" id="menu-toggle" aria-label="Toggle menu">
+                <i class="fa-solid fa-bars"></i>
+            </button>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main>
+        
+        <!-- Hero Section -->
+        <section id="home" class="hero">
+            <div class="hero-bg-glow"></div>
+            <div class="container hero-container">
+                <div class="hero-content">
+                    <span class="hero-subtitle">WELCOME TO MY DIGITAL REALM</span>
+                    <h1 class="hero-title">
+                        Hi, I'm <span class="text-gradient">Abarnath S</span>
+                    </h1>
+                    <h2 class="hero-tagline">
+                        I am a <span class="typing-text" id="typing-text"></span><span class="cursor">|</span>
+                    </h2>
+                    <p class="hero-description">
+                        Building high-performance, visually stunning web applications with modern technology stacks. I blend creative design thinking with clean, scalable code.
+                    </p>
+                    <div class="hero-actions">
+                        <a href="#projects" class="btn btn-primary">View My Work</a>
+                        <a href="#contact" class="btn btn-secondary">Get In Touch</a>
+                    </div>
+                </div>
+                <div class="hero-visual">
+                    <div class="hero-image-wrapper">
+                        <div class="hero-glow-ring"></div>
+                        <img src="assets/profile1.png.jpeg" alt="Abarnath S Profile" class="hero-img">
+                    </div>
+                </div>
+            </div>
+            <a href="#about" class="scroll-down" aria-label="Scroll to About Section">
+                <i class="fa-solid fa-chevron-down"></i>
+            </a>
+        </section>
+
+        <!-- About Section -->
+        <section id="about" class="about section-padding">
+            <div class="container">
+                <div class="section-header">
+                    <span class="section-tag">About Me</span>
+                    <h2 class="section-title">Discover My Story</h2>
+                    <div class="header-line"></div>
+                </div>
+                
+                <div class="about-grid">
+                    <div class="about-info">
+                        <h3 class="about-heading">Creative Developer &amp; Tech Enthusiast</h3>
+                        <p class="about-text">
+                            I am a passionate Full-Stack developer based in San Francisco, specialized in crafting elegant, responsive, and robust user experiences. With a deep foundation in engineering and a sharp eye for modern UI aesthetics, I bridges the gap between clean code and visual excellence.
+                        </p>
+                        <p class="about-text">
+                            I specialize in working with JavaScript/TypeScript, React, Next.js, and Node.js. My goal is to build software that not only functions flawlessly under the hood but also delights users on every interaction.
+                        </p>
+                        
+                        <!-- Stats Grid -->
+                        <div class="stats-grid">
+                            <div class="stat-card">
+                                <span class="stat-number">1+</span>
+                                <span class="stat-label">Years Exp.</span>
+                            </div>
+                            <div class="stat-card">
+                                <span class="stat-number">5+</span>
+                                <span class="stat-label">Projects Done</span>
+                            </div>
+                            <div class="stat-card">
+                                <span class="stat-number">99%</span>
+                                <span class="stat-label">Happy Clients</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="about-details-card glass-panel">
+                        <h3 class="card-heading">Personal Details</h3>
+                        <ul class="details-list">
+                            <li>
+                                <span class="detail-label"><i class="fa-solid fa-user text-gradient-icon"></i> Name:</span>
+                                <span class="detail-val">Abarnath S</span>
+                            </li>
+                            <li>
+                                <span class="detail-label"><i class="fa-solid fa-envelope text-gradient-icon"></i> Email:</span>
+                                <span class="detail-val"><a href="mailto:abarnath714@gmail.com">abarnath714@gmail.com</a></span>
+                            </li>
+                            <li>
+                                <span class="detail-label"><i class="fa-solid fa-phone text-gradient-icon"></i> Phone:</span>
+                                <span class="detail-val"><a href="tel:+15550192834">9750986831</a></span>
+                            </li>
+                            <li>
+                                <span class="detail-label"><i class="fa-solid fa-location-dot text-gradient-icon"></i> Location:</span>
+                                <span class="detail-val">Chennai</span>
+                            </li>
+                            <li>
+                                <span class="detail-label"><i class="fa-solid fa-briefcase text-gradient-icon"></i> Employment:</span>
+                                <span class="detail-val">Freelance / Full-Time</span>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Skills Section -->
+        <section id="skills" class="skills section-padding bg-alt">
+            <div class="container">
+                <div class="section-header">
+                    <span class="section-tag">Expertise</span>
+                    <h2 class="section-title">My Skills &amp; Toolbox</h2>
+                    <div class="header-line"></div>
+                </div>
+                
+                <div class="skills-grid">
+                    <!-- Frontend Card -->
+                    <div class="skills-card glass-panel">
+                        <div class="skills-card-header">
+                            <i class="fa-solid fa-code skill-category-icon"></i>
+                            <h3 class="skill-category-title">Frontend Dev</h3>
+                        </div>
+                        <ul class="skill-items">
+                            <li class="skill-item">
+                                <div class="skill-info">
+                                    <span>HTML5 &amp; CSS3</span>
+                                    <span>95%</span>
+                                </div>
+                                <div class="skill-progress-bar"><div class="skill-progress" style="width: 95%"></div></div>
+                            </li>
+                            <li class="skill-item">
+                                <div class="skill-info">
+                                    <span>JavaScript (ES6+)</span>
+                                    <span>90%</span>
+                                </div>
+                                <div class="skill-progress-bar"><div class="skill-progress" style="width: 90%"></div></div>
+                            </li>
+                            <li class="skill-item">
+                                <div class="skill-info">
+                                    <span>React &amp; Next.js</span>
+                                    <span>85%</span>
+                                </div>
+                                <div class="skill-progress-bar"><div class="skill-progress" style="width: 85%"></div></div>
+                            </li>
+                        </ul>
+                    </div>
+
+                    <!-- Backend Card -->
+                    <div class="skills-card glass-panel">
+                        <div class="skills-card-header">
+                            <i class="fa-solid fa-server skill-category-icon"></i>
+                            <h3 class="skill-category-title">Backend &amp; DB</h3>
+                        </div>
+                        <ul class="skill-items">
+                            <li class="skill-item">
+                                <div class="skill-info">
+                                    <span>Node.js &amp; Express</span>
+                                    <span>80%</span>
+                                </div>
+                                <div class="skill-progress-bar"><div class="skill-progress" style="width: 80%"></div></div>
+                            </li>
+                            <li class="skill-item">
+                                <div class="skill-info">
+                                    <span>MongoDB / PostgreSQL</span>
+                                    <span>75%</span>
+                                </div>
+                                <div class="skill-progress-bar"><div class="skill-progress" style="width: 75%"></div></div>
+                            </li>
+                            <li class="skill-item">
+                                <div class="skill-info">
+                                    <span>RESTful APIs</span>
+                                    <span>85%</span>
+                                </div>
+                                <div class="skill-progress-bar"><div class="skill-progress" style="width: 85%"></div></div>
+                            </li>
+                        </ul>
+                    </div>
+
+                    <!-- Design & Tools Card -->
+                    <div class="skills-card glass-panel">
+                        <div class="skills-card-header">
+                            <i class="fa-solid fa-screwdriver-wrench skill-category-icon"></i>
+                            <h3 class="skill-category-title">Tools &amp; Work</h3>
+                        </div>
+                        <ul class="skill-items">
+                            <li class="skill-item">
+                                <div class="skill-info">
+                                    <span>Git &amp; Version Control</span>
+                                    <span>90%</span>
+                                </div>
+                                <div class="skill-progress-bar"><div class="skill-progress" style="width: 90%"></div></div>
+                            </li>
+                            <li class="skill-item">
+                                <div class="skill-info">
+                                    <span>UI Design (Figma)</span>
+                                    <span>80%</span>
+                                </div>
+                                <div class="skill-progress-bar"><div class="skill-progress" style="width: 80%"></div></div>
+                            </li>
+                            <li class="skill-item">
+                                <div class="skill-info">
+                                    <span>Responsive &amp; Mobile Design</span>
+                                    <span>95%</span>
+                                </div>
+                                <div class="skill-progress-bar"><div class="skill-progress" style="width: 95%"></div></div>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Projects Section -->
+        <section id="projects" class="projects section-padding">
+            <div class="container">
+                <div class="section-header">
+                    <span class="section-tag">Portfolio</span>
+                    <h2 class="section-title">Featured Creations</h2>
+                    <div class="header-line"></div>
+                </div>
+                
+                <div class="projects-grid">
+                    <!-- Project 1 -->
+                    <div class="project-card glass-panel">
+                        <div class="project-image-wrapper">
+                            <img src="assets/project1.png" alt="DevMetrics Dashboard Mockup" class="project-img">
+                            <div class="project-overlay">
+                                <a href="#" class="project-overlay-link" aria-label="View Project Demo"><i class="fa-solid fa-arrow-up-right-from-square"></i></a>
+                            </div>
+                        </div>
+                        <div class="project-info">
+                            <div class="project-tags">
+                                <span class="project-tag-badge">React</span>
+                                <span class="project-tag-badge">Chart.js</span>
+                                <span class="project-tag-badge">SaaS</span>
+                            </div>
+                            <h3 class="project-card-title">DevMetrics</h3>
+                            <p class="project-card-desc">
+                                A high-performance SaaS analytics dashboard monitoring developer team metrics, server health, and deployments in real time. Features a fully custom dark mode and glassmorphic UI elements.
+                            </p>
+                            <div class="project-links">
+                                <a href="#" class="project-link-btn"><i class="fa-brands fa-github"></i> Code</a>
+                                <a href="#" class="project-link-btn"><i class="fa-solid fa-circle-play"></i> Live Demo</a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Project 2 -->
+                    <div class="project-card glass-panel">
+                        <div class="project-image-wrapper">
+                            <img src="assets/project2.png" alt="ApexWallet Mobile Interface Mockup" class="project-img">
+                            <div class="project-overlay">
+                                <a href="#" class="project-overlay-link" aria-label="View Project Demo"><i class="fa-solid fa-arrow-up-right-from-square"></i></a>
+                            </div>
+                        </div>
+                        <div class="project-info">
+                            <div class="project-tags">
+                                <span class="project-tag-badge">JavaScript</span>
+                                <span class="project-tag-badge">CSS Grid</span>
+                                <span class="project-tag-badge">FinTech</span>
+                            </div>
+                            <h3 class="project-card-title">ApexWallet</h3>
+                            <p class="project-card-desc">
+                                A slick, secure, and modern digital finance mobile wallet concept. Emphasizes micro-interactions, smooth CSS transitions, custom charts, and a clean card interface.
+                            </p>
+                            <div class="project-links">
+                                <a href="#" class="project-link-btn"><i class="fa-brands fa-github"></i> Code</a>
+                                <a href="#" class="project-link-btn"><i class="fa-solid fa-circle-play"></i> Live Demo</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Resume Section -->
+        <section id="resume" class="resume section-padding bg-alt">
+            <div class="container resume-container">
+                <div class="resume-card glass-panel">
+                    <div class="resume-icon-box">
+                        <i class="fa-regular fa-file-pdf"></i>
+                    </div>
+                    <div class="resume-details">
+                        <span class="resume-tag">CURRICULUM VITAE</span>
+                        <h2 class="resume-title">Ready to Collaborate?</h2>
+                        <p class="resume-desc">
+                            Download my complete resume to read about my academic history, professional career trajectory, comprehensive technical stack, and client recommendations. Let's build something exceptional together.
+                        </p>
+                        <a href="assets/resume.png.jpeg" download="Abarnath_S_Resume.pdf" class="btn btn-primary btn-resume">
+                            <i class="fa-solid fa-download"></i> Download Resume
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Contact Section -->
+        <section id="contact" class="contact section-padding">
+            <div class="container">
+                <div class="section-header">
+                    <span class="section-tag">Get In Touch</span>
+                    <h2 class="section-title">Let's Connect</h2>
+                    <div class="header-line"></div>
+                </div>
+
+                <div class="contact-grid">
+                    <!-- Contact Info -->
+                    <div class="contact-info-panel glass-panel">
+                        <h3 class="contact-heading">Contact Information</h3>
+                        <p class="contact-subheading">Feel free to reach out. I'll get back to you within 24 hours.</p>
+                        
+                        <div class="contact-list">
+                            <div class="contact-item">
+                                <div class="contact-icon"><i class="fa-solid fa-envelope"></i></div>
+                                <div class="contact-text">
+                                    <span class="contact-label">Email Me</span>
+                                    <a href="mailto:abarnath714@gmail.com" class="contact-link">abarnath714@gmail.com</a>
+                                </div>
+                            </div>
+                            <div class="contact-item">
+                                <div class="contact-icon"><i class="fa-solid fa-phone"></i></div>
+                                <div class="contact-text">
+                                    <span class="contact-label">Call Me</span>
+                                    <a href="tel:+15550192834" class="contact-link">9750986831</a>
+                                </div>
+                            </div>
+                            <div class="contact-item">
+                                <div class="contact-icon"><i class="fa-solid fa-location-dot"></i></div>
+                                <div class="contact-text">
+                                    <span class="contact-label">Location</span>
+                                    <span class="contact-link-static">Chennai</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="contact-social-wrap">
+                            <span class="social-label">Follow My Network:</span>
+                            <div class="social-links">
+                                <a href="#" aria-label="GitHub"><i class="fa-brands fa-github"></i></a>
+                                <a href="#" aria-label="LinkedIn"><i class="fa-brands fa-linkedin-in"></i></a>
+                                <a href="#" aria-label="Twitter"><i class="fa-brands fa-twitter"></i></a>
+                                <a href="#" aria-label="Dribbble"><i class="fa-brands fa-dribbble"></i></a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Contact Form -->
+                    <div class="contact-form-panel glass-panel">
+                        <form id="contact-form" class="contact-form">
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="form-name">Your Name</label>
+                                    <input type="text" id="form-name" placeholder="John Doe" required>
+                                </div>
+                                <div class="form-group">
+                                    <label for="form-email">Your Email</label>
+                                    <input type="email" id="form-email" placeholder="john@example.com" required>
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                <label for="form-subject">Subject</label>
+                                <input type="text" id="form-subject" placeholder="Project Inquiry" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="form-message">Message</label>
+                                <textarea id="form-message" rows="5" placeholder="Tell me about your project..." required></textarea>
+                            </div>
+                            
+                            <button type="submit" class="btn btn-primary btn-block" id="form-submit-btn">
+                                <span id="btn-text">Send Message</span>
+                                <span id="btn-spinner" class="spinner hidden"><i class="fa-solid fa-spinner fa-spin"></i></span>
+                            </button>
+                            
+                            <div class="form-feedback hidden" id="form-feedback"></div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container footer-container">
+            <div class="footer-logo">
+                 <span class="logo-accent">&lt;</span>AbarnathDev<span class="logo-accent"> /&gt;</span>
+            </div>
+            <p class="footer-copy">
+                &copy; 2026 Abarnath S. All rights reserved. Designed with passion.
+            </p>
+            <div class="footer-socials">
+                <a href="#" aria-label="GitHub"><i class="fa-brands fa-github"></i></a>
+                <a href="#" aria-label="LinkedIn"><i class="fa-brands fa-linkedin-in"></i></a>
+                <a href="#" aria-label="Twitter"><i class="fa-brands fa-twitter"></i></a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="script.js"></script>
+</body>
+</html>

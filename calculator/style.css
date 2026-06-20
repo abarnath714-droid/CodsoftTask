@@ -1,0 +1,597 @@
+/* ==========================================
+   Quantum Calc - Premium Glassmorphic Styling
+   ========================================== */
+
+/* --- 1. Design Variables & Themes --- */
+:root {
+    /* Fonts */
+    --font-heading: 'Outfit', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    --font-body: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    --font-digital: 'Share Tech Mono', monospace;
+
+    /* Transitions & Radii */
+    --transition-fast: 0.15s cubic-bezier(0.4, 0, 0.2, 1);
+    --transition-normal: 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    --transition-slow: 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+    --radius-lg: 24px;
+    --radius-md: 16px;
+    --radius-sm: 8px;
+}
+
+/* Dark Theme (Default) */
+.dark-theme {
+    --bg-main: #06050a;
+    --bg-glow-1: rgba(138, 43, 226, 0.35); /* Purple */
+    --bg-glow-2: rgba(0, 255, 255, 0.2);   /* Cyan */
+    
+    --card-bg: rgba(18, 16, 26, 0.6);
+    --card-border: rgba(255, 255, 255, 0.07);
+    --card-shadow: rgba(0, 0, 0, 0.5);
+    
+    --text-main: #f3f4f6;
+    --text-muted: #9ca3af;
+    --text-dim: #4b5563;
+    
+    --screen-bg: rgba(0, 0, 0, 0.25);
+    --screen-border: rgba(255, 255, 255, 0.03);
+    
+    /* Button Colors */
+    --btn-num-bg: rgba(255, 255, 255, 0.03);
+    --btn-num-border: rgba(255, 255, 255, 0.05);
+    --btn-num-hover: rgba(255, 255, 255, 0.08);
+    --btn-num-text: #e5e7eb;
+    
+    --btn-action-bg: rgba(255, 255, 255, 0.07);
+    --btn-action-border: rgba(255, 255, 255, 0.1);
+    --btn-action-hover: rgba(255, 255, 255, 0.14);
+    --btn-action-text: #a5b4fc;
+    
+    --btn-sci-bg: rgba(138, 43, 226, 0.08);
+    --btn-sci-border: rgba(138, 43, 226, 0.15);
+    --btn-sci-hover: rgba(138, 43, 226, 0.18);
+    --btn-sci-text: #d8b4fe;
+
+    --btn-operator-bg: linear-gradient(135deg, rgba(138, 43, 226, 0.2) 0%, rgba(0, 255, 255, 0.15) 100%);
+    --btn-operator-border: rgba(0, 255, 255, 0.15);
+    --btn-operator-hover: linear-gradient(135deg, rgba(138, 43, 226, 0.3) 0%, rgba(0, 255, 255, 0.25) 100%);
+    --btn-operator-text: #00ffff;
+
+    --btn-equals-bg: linear-gradient(135deg, #8a2be2 0%, #ff007f 100%);
+    --btn-equals-shadow: rgba(138, 43, 226, 0.4);
+    --btn-equals-text: #ffffff;
+}
+
+/* Light Theme */
+.light-theme {
+    --bg-main: #f4f3f8;
+    --bg-glow-1: rgba(138, 43, 226, 0.15);
+    --bg-glow-2: rgba(0, 255, 255, 0.15);
+    
+    --card-bg: rgba(255, 255, 255, 0.65);
+    --card-border: rgba(255, 255, 255, 0.6);
+    --card-shadow: rgba(31, 27, 46, 0.1);
+    
+    --text-main: #1f1a3a;
+    --text-muted: #6b7280;
+    --text-dim: #9ca3af;
+    
+    --screen-bg: rgba(255, 255, 255, 0.4);
+    --screen-border: rgba(0, 0, 0, 0.03);
+    
+    /* Button Colors */
+    --btn-num-bg: rgba(255, 255, 255, 0.6);
+    --btn-num-border: rgba(0, 0, 0, 0.05);
+    --btn-num-hover: rgba(255, 255, 255, 0.9);
+    --btn-num-text: #374151;
+    
+    --btn-action-bg: rgba(0, 0, 0, 0.03);
+    --btn-action-border: rgba(0, 0, 0, 0.06);
+    --btn-action-hover: rgba(0, 0, 0, 0.07);
+    --btn-action-text: #4f46e5;
+    
+    --btn-sci-bg: rgba(138, 43, 226, 0.05);
+    --btn-sci-border: rgba(138, 43, 226, 0.1);
+    --btn-sci-hover: rgba(138, 43, 226, 0.09);
+    --btn-sci-text: #7c3aed;
+
+    --btn-operator-bg: linear-gradient(135deg, rgba(138, 43, 226, 0.08) 0%, rgba(0, 255, 255, 0.08) 100%);
+    --btn-operator-border: rgba(138, 43, 226, 0.15);
+    --btn-operator-hover: linear-gradient(135deg, rgba(138, 43, 226, 0.15) 0%, rgba(0, 255, 255, 0.15) 100%);
+    --btn-operator-text: #4f46e5;
+
+    --btn-equals-bg: linear-gradient(135deg, #7c3aed 0%, #ff007f 100%);
+    --btn-equals-shadow: rgba(124, 58, 237, 0.3);
+    --btn-equals-text: #ffffff;
+}
+
+/* --- 2. Base Setup --- */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: var(--font-body);
+    background-color: var(--bg-main);
+    color: var(--text-main);
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow-x: hidden;
+    transition: background-color var(--transition-normal);
+}
+
+/* --- 3. Glow Blobs --- */
+.glow-blob {
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(120px);
+    z-index: -1;
+    pointer-events: none;
+    transition: background var(--transition-normal);
+}
+
+.blob-1 {
+    top: 20%;
+    left: 25%;
+    width: 450px;
+    height: 450px;
+    background: var(--bg-glow-1);
+}
+
+.blob-2 {
+    bottom: 20%;
+    right: 25%;
+    width: 450px;
+    height: 450px;
+    background: var(--bg-glow-2);
+}
+
+/* --- 4. Page Layout --- */
+.app-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 40px 20px;
+    width: 100%;
+    max-width: 1200px;
+}
+
+.back-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    color: var(--text-muted);
+    font-size: 0.9rem;
+    font-weight: 500;
+    margin-bottom: 25px;
+    align-self: center;
+    transition: color var(--transition-fast), transform var(--transition-fast);
+}
+
+.back-link:hover {
+    color: var(--text-main);
+    transform: translateX(-4px);
+}
+
+/* --- 5. Calculator Main Card --- */
+.calculator-card {
+    width: 100%;
+    max-width: 380px;
+    background: var(--card-bg);
+    border: 1px solid var(--card-border);
+    border-radius: var(--radius-lg);
+    box-shadow: 0 30px 60px var(--card-shadow);
+    backdrop-filter: blur(20px) saturate(180%);
+    -webkit-backdrop-filter: blur(20px) saturate(180%);
+    padding: 24px;
+    position: relative;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    transition: max-width var(--transition-normal) cubic-bezier(0.25, 1, 0.5, 1),
+                background-color var(--transition-normal),
+                border-color var(--transition-normal),
+                box-shadow var(--transition-normal);
+}
+
+.calculator-card.scientific {
+    max-width: 680px; /* Expand card horizontally when scientific is active */
+}
+
+/* --- 6. Toolbar Section --- */
+.toolbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.04);
+    padding-bottom: 12px;
+}
+
+.tool-btn {
+    background: rgba(255, 255, 255, 0.02);
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    color: var(--text-muted);
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    font-size: 0.95rem;
+    transition: all var(--transition-fast);
+}
+
+.tool-btn:hover {
+    background: rgba(255, 255, 255, 0.08);
+    border-color: rgba(255, 255, 255, 0.15);
+    color: var(--text-main);
+    transform: scale(1.05);
+}
+
+.tool-btn.active {
+    background: linear-gradient(135deg, #8a2be2 0%, #00ffff 100%);
+    color: white;
+    border-color: transparent;
+    box-shadow: 0 0 12px rgba(138, 43, 226, 0.3);
+}
+
+.toolbar .logo {
+    font-family: var(--font-heading);
+    font-weight: 800;
+    font-size: 1.05rem;
+    letter-spacing: 1px;
+    color: var(--text-main);
+}
+
+.toolbar .logo span {
+    background: linear-gradient(135deg, #8a2be2 0%, #00ffff 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.toolbar-right {
+    display: flex;
+    gap: 8px;
+}
+
+/* --- 7. Screen Section --- */
+.screen {
+    background-color: var(--screen-bg);
+    border: 1px solid var(--screen-border);
+    border-radius: var(--radius-md);
+    padding: 20px;
+    text-align: right;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    min-height: 120px;
+    word-break: break-all;
+    overflow-y: auto;
+    max-height: 180px;
+    box-shadow: inset 0 5px 15px rgba(0, 0, 0, 0.15);
+    transition: background-color var(--transition-normal), border-color var(--transition-normal);
+}
+
+.expression-line {
+    font-family: var(--font-digital);
+    font-size: 1.1rem;
+    color: var(--text-muted);
+    min-height: 1.6rem;
+    line-height: 1.6rem;
+    letter-spacing: 0.5px;
+    opacity: 0.8;
+}
+
+.result-line {
+    font-family: var(--font-digital);
+    font-size: 2.5rem;
+    font-weight: 500;
+    color: var(--text-main);
+    letter-spacing: 0.5px;
+    line-height: 3rem;
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: clip;
+    transition: font-size 0.1s ease;
+}
+
+/* --- 8. Keypad Wrappers & Grid --- */
+.keypad-wrapper {
+    display: flex;
+    flex-direction: row;
+    gap: 16px;
+    width: 100%;
+}
+
+.standard-keys {
+    flex: 1;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 12px;
+}
+
+.scientific-keys {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+    width: 0;
+    opacity: 0;
+    overflow: hidden;
+    visibility: hidden;
+    transition: width var(--transition-normal) cubic-bezier(0.25, 1, 0.5, 1),
+                opacity var(--transition-normal),
+                visibility var(--transition-normal);
+}
+
+.calculator-card.scientific .scientific-keys {
+    width: 240px; /* Expand panels */
+    opacity: 1;
+    visibility: visible;
+}
+
+/* --- 9. Buttons --- */
+.btn {
+    height: 58px;
+    border-radius: var(--radius-md);
+    border: 1px solid transparent;
+    font-family: var(--font-heading);
+    font-size: 1.15rem;
+    font-weight: 500;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    user-select: none;
+    transition: all var(--transition-fast);
+    outline: none;
+}
+
+/* Numeric Keys */
+.btn-num {
+    background-color: var(--btn-num-bg);
+    border-color: var(--btn-num-border);
+    color: var(--btn-num-text);
+}
+
+.btn-num:hover {
+    background-color: var(--btn-num-hover);
+    transform: translateY(-2px);
+}
+
+.btn-num:active {
+    transform: translateY(1px);
+}
+
+/* Action Keys (C, Backspace, %, etc.) */
+.btn-action {
+    background-color: var(--btn-action-bg);
+    border-color: var(--btn-action-border);
+    color: var(--btn-action-text);
+    font-weight: 600;
+}
+
+.btn-action:hover {
+    background-color: var(--btn-action-hover);
+    transform: translateY(-2px);
+}
+
+.btn-action:active {
+    transform: translateY(1px);
+}
+
+/* Scientific Keys */
+.btn-sci {
+    background-color: var(--btn-sci-bg);
+    border-color: var(--btn-sci-border);
+    color: var(--btn-sci-text);
+    font-size: 0.95rem;
+}
+
+.btn-sci:hover {
+    background-color: var(--btn-sci-hover);
+    transform: translateY(-2px);
+}
+
+.btn-sci:active {
+    transform: translateY(1px);
+}
+
+/* Operator Keys */
+.btn-operator {
+    background: var(--btn-operator-bg);
+    border: 1px solid var(--btn-operator-border);
+    color: var(--btn-operator-text);
+    font-size: 1.3rem;
+    font-weight: 600;
+}
+
+.btn-operator:hover {
+    background: var(--btn-operator-hover);
+    transform: translateY(-2px);
+    box-shadow: 0 0 10px rgba(0, 255, 255, 0.15);
+}
+
+.btn-operator:active {
+    transform: translateY(1px);
+}
+
+/* Equals Key */
+.btn-equals {
+    background: var(--btn-equals-bg);
+    color: var(--btn-equals-text);
+    font-size: 1.4rem;
+    font-weight: 600;
+    box-shadow: 0 4px 15px var(--btn-equals-shadow);
+}
+
+.btn-equals:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px var(--btn-equals-shadow), 0 0 10px rgba(255, 0, 127, 0.2);
+}
+
+.btn-equals:active {
+    transform: translateY(1px);
+}
+
+/* Animation class for dynamic keypad ripple simulation */
+.btn-press {
+    transform: scale(0.9) !important;
+    opacity: 0.8;
+}
+
+/* --- 10. History Tray Panel --- */
+.history-tray {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(18, 16, 26, 0.92);
+    backdrop-filter: blur(25px);
+    -webkit-backdrop-filter: blur(25px);
+    padding: 24px;
+    z-index: 10;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    transition: transform var(--transition-normal) cubic-bezier(0.25, 1, 0.5, 1),
+                opacity var(--transition-normal);
+}
+
+.light-theme .history-tray {
+    background: rgba(255, 255, 255, 0.92);
+}
+
+.history-tray.hidden {
+    transform: translateY(100%);
+    opacity: 0;
+    pointer-events: none;
+}
+
+.history-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    padding-bottom: 12px;
+}
+
+.light-theme .history-header {
+    border-bottom-color: rgba(0, 0, 0, 0.08);
+}
+
+.history-header h3 {
+    font-family: var(--font-heading);
+    font-weight: 700;
+    font-size: 1.2rem;
+    color: var(--text-main);
+}
+
+.clear-history-btn {
+    background: none;
+    border: none;
+    color: var(--text-muted);
+    cursor: pointer;
+    font-size: 1.05rem;
+    padding: 4px;
+    transition: color var(--transition-fast);
+}
+
+.clear-history-btn:hover {
+    color: var(--accent);
+}
+
+.history-list {
+    flex: 1;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    padding-bottom: 10px;
+}
+
+.history-item {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 4px;
+    padding: 8px 12px;
+    border-radius: var(--radius-sm);
+    background: rgba(255, 255, 255, 0.02);
+    border: 1px solid rgba(255, 255, 255, 0.04);
+    cursor: pointer;
+    transition: all var(--transition-fast);
+}
+
+.light-theme .history-item {
+    background: rgba(0, 0, 0, 0.02);
+    border-color: rgba(0, 0, 0, 0.04);
+}
+
+.history-item:hover {
+    background: rgba(255, 255, 255, 0.06);
+    border-color: rgba(255, 255, 255, 0.08);
+    transform: translateX(-2px);
+}
+
+.light-theme .history-item:hover {
+    background: rgba(0, 0, 0, 0.04);
+    border-color: rgba(0, 0, 0, 0.08);
+}
+
+.history-expr {
+    font-family: var(--font-digital);
+    font-size: 0.95rem;
+    color: var(--text-muted);
+}
+
+.history-res {
+    font-family: var(--font-digital);
+    font-size: 1.25rem;
+    font-weight: 600;
+    color: var(--text-main);
+}
+
+.history-empty {
+    text-align: center;
+    color: var(--text-muted);
+    font-size: 0.95rem;
+    margin-top: 40px;
+}
+
+/* --- 11. Responsive Design --- */
+@media (max-width: 680px) {
+    .calculator-card.scientific {
+        max-width: 380px; /* Force small max-width on mobile */
+    }
+    
+    .calculator-card.scientific .keypad-wrapper {
+        flex-direction: column; /* Stack keypad panels vertically */
+    }
+    
+    .calculator-card.scientific .scientific-keys {
+        width: 100%;
+        grid-template-columns: repeat(4, 1fr); /* 4 columns on mobile vertical layout */
+    }
+}
+
+@media (max-width: 400px) {
+    .calculator-card {
+        padding: 16px;
+    }
+    
+    .btn {
+        height: 52px;
+        font-size: 1.05rem;
+    }
+    
+    .result-line {
+        font-size: 2rem;
+    }
+}
